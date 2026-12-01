@@ -1040,7 +1040,7 @@ async function openDiagram(d: SavedDiagram) {
  * Forgets a saved diagram (from the Memory tab, which is only shown while no
  * chart is loaded, so it's never the one in the pane): removes everything
  * saved for it. Its pictures stay in the sheet, renamed so they're no longer
- * marked as SankeyFlow's.
+ * marked as Snakey's.
  */
 async function forget(d: SavedDiagram) {
   if (d.pictures.length && Office.context.requirements.isSetSupported("ExcelApi", "1.9")) {
@@ -1068,7 +1068,7 @@ async function forget(d: SavedDiagram) {
 }
 
 /** A picture's name in the sheet while it belongs to a diagram, and after it's forgotten. */
-const pictureName = (diagram: string) => `SankeyFlow: ${diagram}`.slice(0, 250);
+const pictureName = (diagram: string) => `Snakey: ${diagram}`.slice(0, 250);
 const UNLINKED_PICTURE_NAME = "Sankey chart";
 
 /** The Memory tab's list of saved diagrams. */

@@ -7,6 +7,7 @@
 
 import { $ } from "./dom";
 
+// Keeps the project's old name (SankeyFlow) so people's saved choice survives the rename.
 const THEME_KEY = "sankeyflow.paneTheme";
 
 /** Your light/dark choice; null until you use the toggle (then the pane is light). */

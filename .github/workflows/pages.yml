@@ -1,5 +1,5 @@
 # Builds the add-in and publishes dist/ to GitHub Pages
-# (https://g34n76r-boop.github.io/SankeyFlow/), which the production manifest points to.
+# (https://g34n76r-boop.github.io/Snakey/), which the production manifest points to.
 name: Deploy to GitHub Pages
 
 on:
@@ -32,8 +32,8 @@ jobs:
       - run: npm run typecheck
       - run: npm run build
 
-      # The one-click Windows installer, published as SankeyFlow-Setup.zip.
-      - run: cd installer && zip -r ../dist/SankeyFlow-Setup.zip .
+      # The one-click Windows installer, published as Snakey-Setup.zip.
+      - run: cd installer && zip -r ../dist/Snakey-Setup.zip .
 
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5

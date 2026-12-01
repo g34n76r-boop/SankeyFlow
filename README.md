@@ -1,16 +1,16 @@
-# SankeyFlow
+# Snakey
 
 An Excel add-in that draws Sankey charts from your data.
 
 ## Installing (Windows desktop Excel)
 
-1. Download [SankeyFlow-Setup.zip](https://g34n76r-boop.github.io/SankeyFlow/SankeyFlow-Setup.zip) and unzip it.
-2. Close Excel, then double-click **Install SankeyFlow.cmd**. If Windows shows "Windows protected your PC", choose **More info → Run anyway**.
-3. Open Excel. The **SankeyFlow** button is on the Home tab.
+1. Download [Snakey-Setup.zip](https://g34n76r-boop.github.io/Snakey/Snakey-Setup.zip) and unzip it.
+2. Close Excel, then double-click **Install Snakey.cmd**. If Windows shows "Windows protected your PC", choose **More info → Run anyway**.
+3. Open Excel. The **Snakey** button is on the Home tab.
 
-Updates arrive automatically. To remove it, run **Uninstall SankeyFlow.cmd**.
+Updates arrive automatically. To remove it, run **Uninstall Snakey.cmd**.
 
-On Mac or Excel on the web, use **Add-ins → More Add-ins → My Add-ins → Upload My Add-in** with the [published manifest](https://g34n76r-boop.github.io/SankeyFlow/manifest.xml).
+On Mac or Excel on the web, use **Add-ins → More Add-ins → My Add-ins → Upload My Add-in** with the [published manifest](https://g34n76r-boop.github.io/Snakey/manifest.xml).
 
 ## Development
 

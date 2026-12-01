@@ -90,6 +90,8 @@ export interface SavedDiagram {
 
 /* ---------- Storage (inside the workbook) ---------- */
 
+// These keys keep the project's old name (SankeyFlow) on purpose: renaming them
+// would make existing workbooks lose their saved diagrams.
 const DIAGRAMS_KEY = "sankeyflow.diagrams";
 const OPEN_KEY = "sankeyflow.openDiagram";
 /** Before saved diagrams: just the table that was picked last. */

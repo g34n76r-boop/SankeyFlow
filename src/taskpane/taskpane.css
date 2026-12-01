@@ -404,7 +404,7 @@ h2 {
 .top-right-buttons {
     display: flex;
     gap: 8px;
-    /* Centred on the SankeyFlow title. */
+    /* Centred on the Snakey title. */
     margin-top: -2px;
 }
 
@@ -413,7 +413,7 @@ h2 {
     margin-right: auto;
 }
 
-/* Narrow pane: the light/dark and Insert buttons stay up on the SankeyFlow
+/* Narrow pane: the light/dark and Insert buttons stay up on the Snakey
    title line (top right) instead of dropping below the load buttons; the
    summary still comes after the load buttons. */
 @media (max-width: 499.98px) {

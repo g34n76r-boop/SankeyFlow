@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <OfficeApp xmlns="http://schemas.microsoft.com/office/appforoffice/1.1" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:bt="http://schemas.microsoft.com/office/officeappbasictypes/1.0" xmlns:ov="http://schemas.microsoft.com/office/taskpaneappversionoverrides" xsi:type="TaskPaneApp">
   <Id>b57d1c29-484e-4154-a980-a248f0feaf54</Id>
-  <Version>1.0.0.1</Version>
+  <Version>1.0.0.2</Version>
   <ProviderName>G34N76R</ProviderName>
   <DefaultLocale>en-US</DefaultLocale>
-  <DisplayName DefaultValue="SankeyFlow"/>
+  <DisplayName DefaultValue="Snakey"/>
   <Description DefaultValue="Draw Sankey diagrams from your workbook data."/>
   <IconUrl DefaultValue="https://localhost:3000/assets/icon-32.png"/>
   <HighResolutionIconUrl DefaultValue="https://localhost:3000/assets/icon-64.png"/>
-  <SupportUrl DefaultValue="https://github.com/g34n76r-boop/SankeyFlow"/>
+  <SupportUrl DefaultValue="https://github.com/g34n76r-boop/Snakey"/>
   <AppDomains>
     <AppDomain>https://github.com</AppDomain>
   </AppDomains>
@@ -70,13 +70,13 @@
         <bt:Url id="Taskpane.Url" DefaultValue="https://localhost:3000/taskpane.html"/>
       </bt:Urls>
       <bt:ShortStrings>
-        <bt:String id="GetStarted.Title" DefaultValue="SankeyFlow is ready"/>
-        <bt:String id="CommandsGroup.Label" DefaultValue="SankeyFlow"/>
-        <bt:String id="TaskpaneButton.Label" DefaultValue="Open SankeyFlow"/>
+        <bt:String id="GetStarted.Title" DefaultValue="Snakey is ready"/>
+        <bt:String id="CommandsGroup.Label" DefaultValue="Snakey"/>
+        <bt:String id="TaskpaneButton.Label" DefaultValue="Open Snakey"/>
       </bt:ShortStrings>
       <bt:LongStrings>
-        <bt:String id="GetStarted.Description" DefaultValue="Go to the Home tab and click 'Open SankeyFlow' to draw a Sankey diagram from your data."/>
-        <bt:String id="TaskpaneButton.Tooltip" DefaultValue="Open the SankeyFlow pane to draw a Sankey diagram from a table or selected cells."/>
+        <bt:String id="GetStarted.Description" DefaultValue="Go to the Home tab and click 'Open Snakey' to draw a Sankey diagram from your data."/>
+        <bt:String id="TaskpaneButton.Tooltip" DefaultValue="Open the Snakey pane to draw a Sankey diagram from a table or selected cells."/>
       </bt:LongStrings>
     </Resources>
   </VersionOverrides>

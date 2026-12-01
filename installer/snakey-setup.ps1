@@ -1,4 +1,4 @@
-# Installs (or with -Uninstall, removes) the SankeyFlow add-in for desktop Excel
+# Installs (or with -Uninstall, removes) the Snakey add-in for desktop Excel
 # on Windows, for the current user. No admin rights needed.
 #
 # Office loads add-ins listed under HKCU\...\Office\16.0\Wef\Developer: each
@@ -13,10 +13,16 @@ param([switch]$Uninstall)
 $ErrorActionPreference = "Stop"
 
 $AddinId = "b57d1c29-484e-4154-a980-a248f0feaf54"
-$ManifestUrl = "https://g34n76r-boop.github.io/SankeyFlow/manifest.xml"
-$InstallDir = Join-Path $env:LOCALAPPDATA "SankeyFlow"
+$ManifestUrl = "https://g34n76r-boop.github.io/Snakey/manifest.xml"
+$InstallDir = Join-Path $env:LOCALAPPDATA "Snakey"
 $ManifestPath = Join-Path $InstallDir "manifest.xml"
 $RegistryKey = "HKCU:\Software\Microsoft\Office\16.0\Wef\Developer"
+# Where installs from before the rename (when it was called SankeyFlow) put the manifest.
+$LegacyInstallDir = Join-Path $env:LOCALAPPDATA "SankeyFlow"
+
+function Remove-LegacyInstall {
+  if (Test-Path $LegacyInstallDir) { Remove-Item -Recurse -Force $LegacyInstallDir }
+}
 
 function Wait-ExcelClosed {
   while (Get-Process -Name EXCEL -ErrorAction SilentlyContinue) {
@@ -25,10 +31,10 @@ function Wait-ExcelClosed {
   }
 }
 
-function Install-SankeyFlow {
+function Install-Snakey {
   Wait-ExcelClosed
 
-  Write-Host "Downloading the SankeyFlow manifest..."
+  Write-Host "Downloading the Snakey manifest..."
   [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12
   try {
     $content = (Invoke-WebRequest -Uri $ManifestUrl -UseBasicParsing).Content
@@ -39,7 +45,7 @@ function Install-SankeyFlow {
 
   # Make sure it's the right add-in and the published (not development) manifest.
   try { $xml = [xml]$content } catch { throw "The downloaded manifest isn't valid XML." }
-  if ($xml.OfficeApp.Id -ne $AddinId) { throw "The downloaded manifest isn't the SankeyFlow add-in." }
+  if ($xml.OfficeApp.Id -ne $AddinId) { throw "The downloaded manifest isn't the Snakey add-in." }
   if ($content -match "localhost") { throw "The downloaded manifest points at localhost, not the published add-in." }
 
   New-Item -ItemType Directory -Force -Path $InstallDir | Out-Null
@@ -47,26 +53,28 @@ function Install-SankeyFlow {
 
   if (-not (Test-Path $RegistryKey)) { New-Item -Path $RegistryKey -Force | Out-Null }
   New-ItemProperty -Path $RegistryKey -Name $AddinId -Value $ManifestPath -PropertyType String -Force | Out-Null
+  Remove-LegacyInstall
 
   Write-Host ""
-  Write-Host "SankeyFlow is installed." -ForegroundColor Green
-  Write-Host "Open Excel: the SankeyFlow button is on the Home tab."
+  Write-Host "Snakey is installed." -ForegroundColor Green
+  Write-Host "Open Excel: the Snakey button is on the Home tab."
 }
 
-function Uninstall-SankeyFlow {
+function Uninstall-Snakey {
   Wait-ExcelClosed
 
   if (Test-Path $RegistryKey) {
     Remove-ItemProperty -Path $RegistryKey -Name $AddinId -ErrorAction SilentlyContinue
   }
   if (Test-Path $InstallDir) { Remove-Item -Recurse -Force $InstallDir }
+  Remove-LegacyInstall
 
   Write-Host ""
-  Write-Host "SankeyFlow has been removed." -ForegroundColor Green
+  Write-Host "Snakey has been removed." -ForegroundColor Green
 }
 
 try {
-  if ($Uninstall) { Uninstall-SankeyFlow } else { Install-SankeyFlow }
+  if ($Uninstall) { Uninstall-Snakey } else { Install-Snakey }
 } catch {
   Write-Host ""
   Write-Host "Error: $($_.Exception.Message)" -ForegroundColor Red
