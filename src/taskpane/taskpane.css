@@ -8,6 +8,8 @@
     --accent: #0f6cbd;
     --accent-hover: #115ea3;
     --accent-ink: #ffffff;
+    /* The Snakey logo's colour: its green on light, its lime on dark. */
+    --brand: #17533d;
     --btn-bg: #ffffff;
     --btn-hover: #f0efec;
     --error-bg: #fdf3f3;
@@ -60,6 +62,7 @@
     --accent: #479ef5;
     --accent-hover: #62abf5;
     --accent-ink: #0b0b0b;
+    --brand: #c6e86b;
     --btn-bg: #262625;
     --btn-hover: #333331;
     --error-bg: #3b1416;
@@ -110,6 +113,24 @@ h1 {
     margin: 0;
     font-size: 20px;
     font-weight: 600;
+}
+
+/* The Snakey wordmark (the pane title and the narrow-pane overlay), in the
+   logo's colours; the snake's eye shows the page through it. */
+.wordmark {
+    display: block;
+    color: var(--brand);
+}
+
+.wordmark-eye {
+    fill: var(--page);
+}
+
+/* The pane title: its viewBox is cropped to the ink, and it sits 2px down so
+   the middle of the mark and letters (the "y" tail aside) lines up with the
+   middle of the light/dark button beside it. */
+.title-logo {
+    margin-top: 2px;
 }
 
 h2 {
@@ -1020,8 +1041,18 @@ th.num {
     color: var(--accent);
 }
 
+/* The Snakey wordmark above the arrow (its viewBox cropped to the ink). Its
+   bottom margin and the heading's top margin leave the same ~16px of clear
+   space above and below the arrow's ink (the arrow's box adds ~4px of its
+   own each side; the heading's line box adds ~6px above its letters). */
+.narrow-card svg.narrow-logo {
+    display: block;
+    margin: 0 auto 12px;
+    color: var(--brand);
+}
+
 .narrow-card h2 {
-    margin: 10px 0 6px;
+    margin: 1px 0 6px;
     font-size: 16px;
     color: var(--text-primary);
 }
